@@ -1,0 +1,87 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Montserrat", sans-serif;
+  --font-sans: "Montserrat", sans-serif;
+  --font-mono: "Montserrat", monospace;
+
+  --color-bg: var(--theme-bg);
+  --color-card: var(--theme-card);
+  --color-accent: var(--theme-accent);
+  --color-accent-dim: var(--theme-accent-dim);
+  --color-text-main: var(--theme-text-main);
+  --color-muted: var(--theme-muted);
+  --color-border-main: var(--theme-border-main);
+}
+
+:root {
+  --theme-bg: #ffffff;
+  --theme-card: #f9f9f9;
+  --theme-accent: #e50c0a;
+  --theme-accent-dim: #ffcccc;
+  --theme-text-main: #000000;
+  --theme-muted: #666666;
+  --theme-border-main: #eaeaea;
+}
+
+.dark {
+  --theme-bg: #000000;
+  --theme-card: #111111;
+  --theme-accent: #e50c0a;
+  --theme-accent-dim: #5c0402;
+  --theme-text-main: #ffffff;
+  --theme-muted: #999999;
+  --theme-border-main: #222222;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-main);
+  font-family: var(--font-sans);
+}
+
+.bento-card {
+  background-color: var(--color-card);
+  border: 3px solid var(--color-border-main);
+  border-radius: 0px;
+  overflow: hidden;
+  position: relative;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.bento-card:hover {
+  border-color: var(--color-accent);
+  box-shadow: 4px 4px 0 0 var(--color-accent);
+}
+
+.marquee-container {
+  overflow: hidden;
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
